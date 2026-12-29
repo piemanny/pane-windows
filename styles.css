@@ -229,7 +229,7 @@ html, body {
   color: var(--muted);
 }
 
-.slot-row select, .slot-row input[type="url"] {
+.slot-row .url-input {
   flex: 1 1 0;
   min-width: 0;
   height: 30px;
@@ -242,9 +242,6 @@ html, body {
   font-size: 12.5px;
 }
 
-.slot-row input[type="url"] { display: none; }
-.slot-row.custom input[type="url"] { display: block; flex: 1.4 1 0; }
-.slot-row.custom select { flex: 0 0 96px; }
 
 .slot-block {
   margin-bottom: 12px;

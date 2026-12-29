@@ -58,7 +58,7 @@ function normalizeState(raw) {
 
   const outPanes = panes.map((p) => {
     if (!p) return { id: 'custom', url: '' };
-    return { id: 'custom', url: String(p.url || '').trim() };
+    return { id: 'custom', url: normalizeUrl(p.url) };
   });
 
   const sizes = Array.isArray(raw.sizes) && raw.sizes.length === paneCount && raw.sizes.every((n) => typeof n === 'number' && n > 0)
@@ -138,6 +138,13 @@ function paneName(slot) {
   const url = p.url || '';
   if (!url) return `Pane ${slot + 1}`;
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return 'Pane ' + (slot + 1); }
+}
+
+function normalizeUrl(text) {
+  const raw = String(text || '').trim();
+  if (!raw) return '';
+  if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) return raw;
+  return 'https://' + raw;
 }
 
 function el(tag, cls, html) {
@@ -305,9 +312,11 @@ function buildPaneSettings() {
     label.textContent = `Pane ${i + 1}`;
 
     const urlInput = document.createElement('input');
-    urlInput.type = 'url';
+    urlInput.type = 'text';
+    urlInput.className = 'url-input';
     urlInput.placeholder = 'https://example.com';
     urlInput.value = state.panes[i].url || '';
+    urlInput.title = 'Web address for this pane';
 
     row.append(label, urlInput);
 
@@ -344,10 +353,25 @@ function buildPaneSettings() {
     zoomRange.addEventListener('change', () => saveState());
     zoomVal.addEventListener('dblclick', () => setZoom(100, true));
 
-    urlInput.addEventListener('input', () => {
-      state.panes[i] = { id: 'custom', url: urlInput.value.trim() };
+    let urlTimer = null;
+    const commitUrl = () => {
+      clearTimeout(urlTimer);
+      const url = normalizeUrl(urlInput.value);
+      state.panes[i] = { id: 'custom', url };
       saveState();
       applyPanes();
+    };
+    urlInput.addEventListener('input', () => {
+      clearTimeout(urlTimer);
+      urlTimer = setTimeout(commitUrl, 500);
+    });
+    urlInput.addEventListener('change', commitUrl);
+    urlInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commitUrl();
+        urlInput.blur();
+      }
     });
   }
 }
@@ -355,7 +379,7 @@ function buildPaneSettings() {
 function syncPaneRow(i) {
   const block = paneSettingsEl.querySelector(`.slot-block[data-slot="${i}"]`);
   if (!block) return;
-  const urlInput = block.querySelector('input[type="url"]');
+  const urlInput = block.querySelector('.url-input');
   const zoomRange = block.querySelector('.zoom-range');
   const zoomVal = block.querySelector('.zoom-val');
 
