@@ -1,6 +1,6 @@
 # Pane Windows
 
-Multiple browser panes side by side in **one clean tab** — put your own URL in each window. No toolbars, no prompt bars, no menus.
+Multiple browser windows side by side in **one clean tab**. Panes start **empty** — you set the web address for each one in Settings. No toolbars, no prompt bars, no menus.
 
 The only chrome in the main view is a floating gear in the corner. Click it to choose how many panes, set each pane's URL, switch layout, or turn on an optional prompt-broadcast bar.
 
@@ -9,7 +9,8 @@ The only chrome in the main view is a floating gear in the corner. Click it to c
 ## What you get
 
 - **Configurable pane count:** 4, 5, 6, 7, or 8 panes side by side
-- **Your own URL in each pane:** type any web address into each window — no preset services, no limitations
+- **Starts empty:** 4 blank panes on first run — nothing preloaded, no preset services
+- **Your own URL in each pane:** type any web address into each window from the gear panel
 - **Zero chrome per pane:** pure edge-to-edge iframes, no headers or bars
 - **Drag the dividers** between columns to resize them (sizes are remembered)
 - **Floating gear (bottom-right)** opens the settings drawer:
@@ -18,7 +19,7 @@ The only chrome in the main view is a floating gear in the corner. Click it to c
   - **Per-pane zoom** — 50 %–200 % slider (double-click the % to reset to 100 %)
   - layout: **Columns** or **Grid**
   - **Prompt broadcast bar** (off by default) — type once, send to every pane; attach files too
-  - *Reload all panes* / *Reset to defaults*
+  - *Reload all panes* / *Reset to defaults* (back to empty panes)
 - **Update check** — asks GitHub Releases once every 6 h (and on demand via *Check for updates*); if a newer version exists the gear gets a dot and the panel shows a download link
 - **No account, no server, no analytics** — everything runs locally in the extension.
 
@@ -32,8 +33,9 @@ The only chrome in the main view is a floating gear in the corner. Click it to c
 ## Updating without losing your extension
 
 This extension pins its ID with a `key` in `manifest.json`, so its ID is always
-`mbajlplhbaphbemhhlimeledmklgcboo` — the same as AI Panes. No matter which
-folder you load it from, Chrome treats it as the same extension.
+`ognoppaoepjgggicjmippciamdlmcdjm` — independent from AI Panes
+(`mbajlplhbaphbemhhlimeledmklgcboo`), so both can be installed side by side.
+No matter which folder you load it from, Chrome treats it as the same extension.
 
 1. Download the new release zip and unzip it.
 2. Either **replace the files inside your existing `pane-windows` folder** with the new ones,
@@ -47,7 +49,9 @@ new release.
 
 ## Prebuilt CRX package
 
-Every release also ships a signed `.crx` (same pinned key → same ID). On **Linux / ChromeOS**
+Every release also ships a signed `.crx` (same pinned key → same ID).
+
+Pane Windows is a separate extension from AI Panes. AI Panes = preset AI chat panes; Pane Windows = a generic multi-window browser where each pane's URL is whatever you type. On **Linux / ChromeOS**
 you can drag the `.crx` onto `chrome://extensions` (Developer mode on) and Chrome installs a
 copy into its own profile — no folder to keep. On **Windows / macOS** Chrome only installs CRX
 files from the Chrome Web Store (or via enterprise policy); there, use **Load unpacked** and

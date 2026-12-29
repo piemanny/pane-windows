@@ -2,43 +2,16 @@
 // Multiple iframes side by side in one clean tab. Each pane takes its own custom URL.
 // Everything else lives behind the floating gear.
 
-const DEFAULT_PANE_URLS = [
-  'https://claude.ai/new',
-  'https://chatgpt.com/',
-  'https://gemini.google.com/app',
-  'https://www.meta.ai/',
-];
+// Pane Windows is deliberately generic: panes start EMPTY (about:blank).
+// The user sets each pane's web address in Settings (floating gear).
+// No preset services — that's what AI Panes is for.
+const DEFAULT_PANE_URLS = ['', '', '', ''];
 
 const MIN_PANES = 4;
 const MAX_PANES = 8;
 const DEFAULT_PANE_COUNT = 4;
 
-const STATE_VERSION = 2;
-
-// Legacy AI Panes stores pane ids (claude, chatgpt, ...) instead of URLs.
-// Pane Windows shares the same extension ID, so on upgrade the saved state is
-// the AI Panes shape — map those ids to their URLs instead of blank panes.
-const LEGACY_SERVICE_URLS = {
-  claude:     'https://claude.ai/new',
-  chatgpt:    'https://chatgpt.com/',
-  copilot:    'https://copilot.microsoft.com/',
-  gemini:     'https://gemini.google.com/app',
-  meta:       'https://www.meta.ai/',
-  grok:       'https://grok.com/',
-  perplexity: 'https://www.perplexity.ai/',
-  deepseek:   'https://chat.deepseek.com/',
-  qwen:       'https://chat.qwen.ai/',
-  mistral:    'https://chat.mistral.ai/chat',
-  kimi:       'https://www.kimi.com/',
-  lmarena:    'https://lmarena.ai/?mode=direct',
-  aistudio:   'https://aistudio.google.com/app/prompts/new_chat',
-  manus:      'https://manus.im/app',
-  minimax:    'https://agent.minimax.io/',
-  yupp:       'https://yupp.ai/',
-  zai:        'https://chat.z.ai/',
-  chatsutra:  'https://chat.two.ai/',
-  google:     'https://www.google.com/webhp',
-};
+const STATE_VERSION = 3;
 
 function defaultState(paneCount = DEFAULT_PANE_COUNT) {
   const panes = [];
@@ -69,12 +42,6 @@ function normalizeState(raw) {
 
   const outPanes = panes.map((p) => {
     if (!p) return { id: 'custom', url: '' };
-    if (p.id === 'custom') {
-      return { id: 'custom', url: String(p.url || '').trim() };
-    }
-    if (p.id && LEGACY_SERVICE_URLS[p.id]) {
-      return { id: 'custom', url: LEGACY_SERVICE_URLS[p.id] };
-    }
     return { id: 'custom', url: String(p.url || '').trim() };
   });
 
@@ -176,7 +143,11 @@ function buildPane(slot) {
   iframe.setAttribute('allow', 'clipboard-read; clipboard-write; microphone; camera; autoplay; fullscreen');
   iframe.title = '';
 
+  const hint = el('div', 'empty-hint');
+  hint.textContent = `Pane ${slot + 1} — empty`;
+
   wrap.appendChild(iframe);
+  wrap.appendChild(hint);
   pane.appendChild(wrap);
 
   return pane;
@@ -258,6 +229,9 @@ function applyPanes() {
       if (url) iframe.src = url;
       else iframe.src = 'about:blank';
     }
+    pane.classList.toggle('empty', !url);
+    const hint = pane.querySelector('.empty-hint');
+    if (hint) hint.textContent = url ? '' : `Pane ${i + 1} — empty\nSet a URL in Settings (gear ⚙)`;
     applyZoom(i);
   }
   applySizes();
