@@ -44,15 +44,17 @@ foreach ($pair in @(@('Blocklist',$BlockKey), @('Forcelist',$ForceKey))) {
 if (-not (Test-Path $AllowKey)) { New-Item -Path $AllowKey -Force | Out-Null }
 
 function Ensure-Allowlisted([string]$Id, [string]$Name) {
-    $props = (Get-ItemProperty $AllowKey).PSObject.Properties | Where-Object { $_.Name -notlike 'PS*' }
+    # Edge reads list policies from NUMBERED values ("1", "2", ...). Non-numeric
+    # value names are ignored by Edge, so always use the next free number.
+    $props = @((Get-ItemProperty $AllowKey).PSObject.Properties | Where-Object { $_.Name -notlike 'PS*' })
     if ($props | Where-Object { $_.Value -eq $Id }) {
         Write-Host "  $Name already allowlisted ($Id)"
         return
     }
-    $valueName = $Name
-    while ($props | Where-Object { $_.Name -eq $valueName }) { $valueName = $valueName + '_' }
-    New-ItemProperty -Path $AllowKey -Name $valueName -Value $Id -PropertyType String -Force | Out-Null
-    Write-Host "  Added $Name to allowlist ($Id)"
+    $n = 1
+    while ($props | Where-Object { $_.Name -eq "$n" }) { $n++ }
+    New-ItemProperty -Path $AllowKey -Name "$n" -Value $Id -PropertyType String -Force | Out-Null
+    Write-Host "  Added $Name to allowlist as value $n ($Id)"
 }
 
 Write-Host "`nAdding allowlist entries (additive only - nothing is removed):"
