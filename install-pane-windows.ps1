@@ -1,6 +1,6 @@
 #Requires -RunAsAdministrator
 # Pane Windows v1.1.0 installer for Microsoft Edge (Windows)
-# ADD-ONLY: never uninstalls or removes anything — AI Panes is left untouched.
+# ADD-ONLY: never uninstalls or removes anything - AI Panes is left untouched.
 $ErrorActionPreference = 'Stop'
 
 $PwId      = 'ognoppaoepjgggicjmippciamdlmcdjm'   # Pane Windows
@@ -55,7 +55,7 @@ function Ensure-Allowlisted([string]$Id, [string]$Name) {
     Write-Host "  Added $Name to allowlist ($Id)"
 }
 
-Write-Host "`nAdding allowlist entries (additive only — nothing is removed):"
+Write-Host "`nAdding allowlist entries (additive only - nothing is removed):"
 Ensure-Allowlisted $PwId 'PaneWindows'
 Ensure-Allowlisted $AiId 'AIPanes'
 
@@ -76,7 +76,7 @@ if (-not $crx) { throw "pane-windows-1.1.0.crx not found after extraction." }
 $hash = (Get-FileHash -Path $crx.FullName -Algorithm SHA256).Hash.ToLower()
 Write-Host "CRX SHA-256: $hash"
 if ($hash -ne $ExpectSha) {
-    throw "SHA-256 MISMATCH — expected $ExpectSha. Do not install this file."
+    throw "SHA-256 MISMATCH - expected $ExpectSha. Do not install this file."
 }
 Write-Host "SHA-256 OK." -ForegroundColor Green
 
