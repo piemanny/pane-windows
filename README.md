@@ -47,6 +47,17 @@ Your panes, URLs, layout, zoom and sizes are kept (settings live in Chrome's per
 keyed by that pinned ID). The gear-panel **Check for updates** link tells you when there is a
 new release.
 
+## Install on Microsoft Edge (Windows) — PowerShell
+
+Run [`install-pane-windows.ps1`](install-pane-windows.ps1) **as Administrator**. It is
+add-only (it never removes or uninstalls anything, so AI Panes is left untouched):
+
+1. Adds the Pane Windows and AI Panes IDs to the Edge `ExtensionInstallAllowlist` policy (additive only)
+2. Downloads `pane-windows-crx-<version>.zip` from GitHub Releases and verifies the CRX SHA-256
+3. Opens the extracted folder and `edge://extensions` — drag the `.crx` onto the page
+
+Direct download: https://github.com/piemanny/pane-windows/releases/download/v1.1.0/install-pane-windows.ps1
+
 ## Prebuilt CRX package
 
 Every release also ships a signed `.crx` (same pinned key → same ID).
