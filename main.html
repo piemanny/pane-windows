@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pane Windows</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- the panes -->
+  <main id="panes" class="panes"></main>
+
+  <!-- floating gear: the only chrome in the main view -->
+  <button id="gearBtn" class="gear" title="Settings" aria-label="Settings">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+  </button>
+
+  <!-- settings drawer -->
+  <aside id="panel" class="panel" hidden>
+    <header class="panel-head">
+      <span class="panel-title">Pane Windows</span>
+      <button id="panelClose" class="icon-btn" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+
+    <section class="panel-section">
+      <div class="section-label">Number of panes</div>
+      <div class="seg" role="radiogroup" aria-label="Pane count">
+        <button class="seg-btn" data-count="4">4</button>
+        <button class="seg-btn" data-count="5">5</button>
+        <button class="seg-btn" data-count="6">6</button>
+        <button class="seg-btn" data-count="7">7</button>
+        <button class="seg-btn" data-count="8">8</button>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <div class="section-label">Layout</div>
+      <div class="seg" role="radiogroup" aria-label="Layout">
+        <button class="seg-btn" data-layout="columns">Columns</button>
+        <button class="seg-btn" data-layout="grid">Grid</button>
+      </div>
+    </section>
+
+    <section class="panel-section" id="paneSettings"></section>
+
+    <section class="panel-section">
+      <label class="toggle-row">
+        <span>
+          <span class="toggle-title">Prompt broadcast bar</span>
+          <span class="toggle-sub">Type once, send to every pane</span>
+        </span>
+        <input type="checkbox" id="promptBarToggle" class="switch">
+      </label>
+    </section>
+
+    <section class="panel-section panel-actions">
+      <button id="reloadAll" class="btn">Reload all panes</button>
+      <button id="resetDefaults" class="btn btn-ghost">Reset to defaults</button>
+    </section>
+
+    <footer class="panel-foot">
+      <div class="foot-row">
+        <span>Pane Windows <span id="versionLabel">v0.4.0</span></span>
+        <button id="checkUpdateBtn" class="link-btn" type="button">Check for updates</button>
+      </div>
+      <div id="updateStatus" class="update-status" hidden></div>
+    </footer>
+  </aside>
+
+  <!-- optional floating prompt bar (enabled from the gear panel) -->
+  <div id="promptBar" class="prompt-bar" hidden>
+    <textarea id="promptInput" class="prompt-input" rows="1" placeholder="Type your prompt…  (Enter to send · Shift+Enter for new line)"></textarea>
+    <button id="attachBtn" class="prompt-btn" title="Attach file" aria-label="Attach file">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05 12.25 20.24a5 5 0 0 1-7.07-7.07l9.19-9.19a3.5 3.5 0 0 1 4.95 4.95l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+    </button>
+    <input type="file" id="fileInput" hidden multiple>
+    <button id="sendBtn" class="prompt-btn prompt-send" title="Send to all panes" aria-label="Send to all panes">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

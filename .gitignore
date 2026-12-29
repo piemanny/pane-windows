@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+*.crx
+*.pem
+
+# Chrome writes this when the folder is loaded unpacked
+_metadata/

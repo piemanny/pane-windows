@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Pane Windows",
+  "version": "0.4.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwg1GMtr9z7z/ZcWRDbQxa2kPgG+UpekMMJRFHBsDWYqOZH2CsNc9a/qZdNySX9cgDGnPA8YZzfz8m1T1LQcdTZ1XG58uwTsFqmC3jqhliYsNIZntFSgkzGyDLb2XLbxIWOGqEioLQpznEdU1i6C3O8dKqIIaOZoPJ0iCmEkaigb/ea9e2KVnzoe6fyR42/KvKG3suoKSr0sNrogVS5eVjPXAWPOrAQ6utAJzaxzsdTHe/Ie2r8FVlH2xUL55OV0jHXK7BhdbEVnjlhTfh4qG+fX23xZbiJfcgfqhwFNP44sfMzpxhCt6XIY+eiLdgob6Cl1ITAtXHVugE3w4OZtCqwIDAQAB",
+  "description": "Multiple browser panes side by side in one clean tab — put your own URL in each window. Settings behind a floating gear.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Pane Windows",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "header_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/bridge.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}
