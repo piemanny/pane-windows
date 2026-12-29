@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Pane Windows",
-  "version": "0.4.1",
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwg1GMtr9z7z/ZcWRDbQxa2kPgG+UpekMMJRFHBsDWYqOZH2CsNc9a/qZdNySX9cgDGnPA8YZzfz8m1T1LQcdTZ1XG58uwTsFqmC3jqhliYsNIZntFSgkzGyDLb2XLbxIWOGqEioLQpznEdU1i6C3O8dKqIIaOZoPJ0iCmEkaigb/ea9e2KVnzoe6fyR42/KvKG3suoKSr0sNrogVS5eVjPXAWPOrAQ6utAJzaxzsdTHe/Ie2r8FVlH2xUL55OV0jHXK7BhdbEVnjlhTfh4qG+fX23xZbiJfcgfqhwFNP44sfMzpxhCt6XIY+eiLdgob6Cl1ITAtXHVugE3w4OZtCqwIDAQAB",
+  "version": "0.4.2",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwNEGT/C5ny3MELfWScoh++OwhjbTbe2f1PoIeOxbtf5+uG9K1w7k/d0Z1UlCGsdqZ6XVbwwIr96QVtGflW8g9xFGQFTKIQsV4FiqacpSKDMkl/RnJT3vY/OcMlnq8niRzW6z/pHZY6GULVougTX28B2F3N5YhR4pD7JesvxX4FtXIs2oXRJWpSWOQAm4rnuIQZDWSWOgh8JK90ZuT4knnhVIr0EJuTf73TY0WyLBW0/8sURnUFGnYyZ9/dWdV0c22aDTBDl9IQ4R/CNBoWB8HfzKw5CGECuAioeV7eqmRl8Xxyl/2jPKi32EittjBVeVfvqFFf5pXOu1cxmQWIsK3QIDAQAB",
   "description": "Multiple browser panes side by side in one clean tab \u2014 put your own URL in each window. Settings behind a floating gear.",
   "icons": {
     "16": "icons/icon16.png",
