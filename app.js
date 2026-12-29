@@ -2,16 +2,24 @@
 // Multiple iframes side by side in one clean tab. Each pane takes its own custom URL.
 // Everything else lives behind the floating gear.
 
-// Pane Windows is deliberately generic: panes start EMPTY (about:blank).
-// The user sets each pane's web address in Settings (floating gear).
-// No preset services — that's what AI Panes is for.
-const DEFAULT_PANE_URLS = ['', '', '', ''];
+// Default layout: 6 panes — 4 vertical panes across the top, 2 landscape
+// panes along the bottom. Left→right in the top row, then left→right in the
+// bottom row. Every URL can be changed in Settings (floating gear).
+const DEFAULT_PANE_URLS = [
+  'https://web.telegram.org/k/',
+  'https://web.telegram.org/k/?account=2',
+  'https://web.telegram.org/k/?account=3',
+  'https://www.messenger.com/',
+  'https://discord.com/channels/@me',
+  'https://teams.live.com/v2/home',
+];
 
 const MIN_PANES = 4;
 const MAX_PANES = 8;
-const DEFAULT_PANE_COUNT = 4;
+const DEFAULT_PANE_COUNT = 6;
 
-const STATE_VERSION = 3;
+const STATE_VERSION = 4;
+const DEFAULT_LAYOUT = 'top4bottom2';
 
 function defaultState(paneCount = DEFAULT_PANE_COUNT) {
   const panes = [];
@@ -21,7 +29,7 @@ function defaultState(paneCount = DEFAULT_PANE_COUNT) {
   return {
     version: STATE_VERSION,
     panes,
-    layout: 'columns',
+    layout: DEFAULT_LAYOUT,
     paneCount,
     promptBar: false,
     sizes: Array(paneCount).fill(1),
@@ -30,10 +38,18 @@ function defaultState(paneCount = DEFAULT_PANE_COUNT) {
 }
 
 function normalizeState(raw) {
+  if (!raw || typeof raw !== 'object') return defaultState();
+
+  // v1.0.x stored 4 empty panes. Upgrading to the new defaults gives the
+  // 6-pane messaging layout instead of keeping blank panes.
+  if (Number(raw.version) < 4) {
+    const oldPanes = Array.isArray(raw.panes) ? raw.panes : [];
+    const allEmpty = oldPanes.every((p) => !p || !String(p.url || '').trim());
+    if (allEmpty) return defaultState();
+  }
+
   const paneCount = Math.min(Math.max(Number(raw && raw.paneCount) || DEFAULT_PANE_COUNT, MIN_PANES), MAX_PANES);
   const base = defaultState(paneCount);
-
-  if (!raw || typeof raw !== 'object') return base;
 
   const panes = Array.isArray(raw.panes) ? raw.panes.slice() : [];
   // Trim or extend panes array to match paneCount
@@ -56,7 +72,7 @@ function normalizeState(raw) {
   return {
     version: STATE_VERSION,
     panes: outPanes,
-    layout: raw.layout === 'grid' ? 'grid' : 'columns',
+    layout: (raw.layout === 'grid' || raw.layout === 'columns') ? raw.layout : DEFAULT_LAYOUT,
     paneCount,
     promptBar: !!raw.promptBar,
     sizes,
@@ -255,9 +271,25 @@ function applySizes() {
 }
 
 function applyLayout() {
-  panesEl.classList.toggle('columns', state.layout !== 'grid');
-  panesEl.classList.toggle('grid', state.layout === 'grid');
-  layoutBtns.forEach((b) => b.classList.toggle('active', b.dataset.layout === state.layout));
+  const layout = state.layout;
+  panesEl.classList.toggle('columns', layout === 'columns');
+  panesEl.classList.toggle('grid', layout === 'grid');
+  panesEl.classList.toggle('top4bottom2', layout === 'top4bottom2');
+  layoutBtns.forEach((b) => b.classList.toggle('active', b.dataset.layout === layout));
+
+  // 12-column grid: top 4 panes each span 3 columns; bottom panes split evenly.
+  if (layout === 'top4bottom2') {
+    const n = state.paneCount;
+    const top = Math.min(4, n);
+    const bottom = Math.max(0, n - top);
+    panesEl.style.gridTemplateRows = bottom > 0 ? '1.15fr 0.85fr' : '1fr';
+    paneEls.forEach((pane, i) => {
+      pane.style.gridColumn = i < top ? 'span 3' : `span ${12 / bottom}`;
+    });
+  } else {
+    panesEl.style.gridTemplateRows = '';
+    paneEls.forEach((pane) => { pane.style.gridColumn = ''; });
+  }
 }
 
 /* ---------- settings pane rows ---------- */

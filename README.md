@@ -1,6 +1,6 @@
 # Pane Windows
 
-Multiple browser windows side by side in **one clean tab**. Panes start **empty** — you set the web address for each one in Settings. No toolbars, no prompt bars, no menus.
+Six messaging windows side by side in **one clean tab** — 4 vertical panes across the top, 2 landscape panes along the bottom. Each pane's web address can be changed in Settings. No toolbars, no prompt bars, no menus.
 
 The only chrome in the main view is a floating gear in the corner. Click it to choose how many panes, set each pane's URL, switch layout, or turn on an optional prompt-broadcast bar.
 
@@ -8,18 +8,18 @@ The only chrome in the main view is a floating gear in the corner. Click it to c
 
 ## What you get
 
-- **Configurable pane count:** 4, 5, 6, 7, or 8 panes side by side
-- **Starts empty:** 4 blank panes on first run — nothing preloaded, no preset services
-- **Your own URL in each pane:** type any web address into each window from the gear panel
+- **Configurable pane count:** 4, 5, 6, 7, or 8 panes (default 6)
+- **Default: 6 panes, 4 + 2 layout:** 4 vertical panes on top (Telegram, Telegram account 2, Telegram account 3, Messenger) and 2 landscape panes on the bottom (Discord, Teams)
+- **Your own URL in each pane:** type any web address into each window's text box in the gear panel
 - **Zero chrome per pane:** pure edge-to-edge iframes, no headers or bars
 - **Drag the dividers** between columns to resize them (sizes are remembered)
 - **Floating gear (bottom-right)** opens the settings drawer:
   - **Pane count picker** — 4 to 8 panes
   - **Per-pane URL input** — put your own web address in each window
   - **Per-pane zoom** — 50 %–200 % slider (double-click the % to reset to 100 %)
-  - layout: **Columns** or **Grid**
+  - layout: **4 + 2** (default), **Columns**, or **Grid**
   - **Prompt broadcast bar** (off by default) — type once, send to every pane; attach files too
-  - *Reload all panes* / *Reset to defaults* (back to empty panes)
+  - *Reload all panes* / *Reset to defaults* (back to the 6 default messaging panes)
 - **Update check** — asks GitHub Releases once every 6 h (and on demand via *Check for updates*); if a newer version exists the gear gets a dot and the panel shows a download link
 - **No account, no server, no analytics** — everything runs locally in the extension.
 

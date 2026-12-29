@@ -59,6 +59,17 @@ html, body {
 
 .panes.grid .divider { display: none; }
 
+.panes.top4bottom2 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.panes.top4bottom2 .divider { display: none; }
+
+.panes.top4bottom2 .pane { background: var(--pane-bg); }
+
 .pane {
   position: relative;
   display: flex;
